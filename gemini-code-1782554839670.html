@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Kiểm Tra Tương Tác - Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8854C0;
+            --secondary-color: #FDCB6E;
+            --accent-color: #00C9A7;
+            --correct-color: #00D26A;
+            --wrong-color: #FF4757;
+            --text-dark: #2D3436;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            position: relative;
+            padding: 20px 10px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            opacity: 0.18;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23ffffff'%3E%3Cpath d='M12 12l2 2-2 2-2-2zm20 8c2 0 3-1 3-3s-1-3-3-3-3 1-3 3 1 3 3 3zm15 5l2 3 3 2-3 2-2 3-2-3-3-2 3-2zm-6 20c1.5 0 2.5-1 2.5-2.5S32.5 30 31 30s-2.5 1-2.5 2.5 1 2.5 2.5 2.5zM10 45l2 2-2 2-2-2z'/%3E%3Ccircle cx='50' cy='10' r='2'/%3E%3Ccircle cx='10' cy='50' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            animation: floatingPattern 25s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatingPattern {
+            from { background-position: 0 0; }
+            to { background-position: 600px 600px; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.1);
+        }
+
+        header h2 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .alert-box {
+            background: #FFEAA7;
+            border: 3px solid #FDCB6E;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 0 #E17055;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .alert-title {
+            color: #D63031;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 900;
+        }
+
+        .section-title {
+            background: #FF7675;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 15px;
+            margin: 25px 0 12px 0;
+            display: inline-block;
+            font-weight: 900;
+            box-shadow: 0 4px 0 #D63031;
+            font-size: 1.1rem;
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #E2E8F0;
+            border-radius: 15px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 4px 0 #E2E8F0;
+            transition: transform 0.1s ease, background-color 0.2s ease;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #CBD5E1;
+            background-color: #F8FAFC;
+        }
+
+        .option-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #CBD5E1;
+        }
+
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            color: white !important;
+            border-color: #00B359 !important;
+            box-shadow: 0 4px 0 #00803F !important;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-color) !important;
+            color: white !important;
+            border-color: #E11D48 !important;
+            box-shadow: 0 4px 0 #9F1239 !important;
+        }
+
+        .option-btn.disabled {
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            margin-top: 15px;
+            background: #F8FAFC;
+            border-left: 6px solid var(--primary-color);
+            border-radius: 0 15px 15px 0;
+            padding: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .explanation-box.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .exp-section {
+            margin-bottom: 8px;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            color: #1E293B;
+            border-bottom: 1px dashed #CBD5E1;
+            padding-bottom: 2px;
+            margin-bottom: 4px;
+        }
+
+        .exp-highlight {
+            color: #2563EB;
+            font-weight: 700;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .shake { animation: shake 0.4s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .submit-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .btn-submit {
+            background: #FF7675;
+            color: white;
+            border: none;
+            padding: 14px 45px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #D63031;
+            transition: all 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #D63031;
+        }
+
+        .btn-submit:active {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #D63031;
+        }
+
+        .result-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            display: none;
+        }
+
+        .result-content {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 460px;
+            width: 90%;
+            text-align: center;
+            border: 4px solid var(--primary-color);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+        }
+
+        .result-score {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .result-comment {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn-close-result {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #00A387;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h2>Giáo viên tạo: Ms Lê Hằng English</h2>
+        </header>
+
+        <div class="alert-box">
+            <span class="alert-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</span>
+            Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+            Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+            <span style="color: #00C9A7; display:block; margin-top:5px;">* Kéo tới đâu, làm tới đó! *</span>
+        </div>
+
+        <div id="quiz-container">
+            <!-- Dữ liệu bài tập sinh tự động ở đây -->
+        </div>
+
+        <div class="submit-container">
+            <button type="button" class="btn-submit" onclick="gradeEntireQuiz()">NỘP BÀI</button>
+        </div>
+    </div>
+
+    <div class="result-overlay" id="result-modal">
+        <div class="result-content">
+            <div class="result-score" id="score-text">0/0</div>
+            <div class="result-comment" id="comment-text"></div>
+            <button class="btn-close-result" onclick="closeResultModal()">Xem lại bài học</button>
+        </div>
+    </div>
+
+    <script>
+        // --- HỆ THỐNG PHÁT ÂM THANH WEB AUDIO API ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+            }
+        }
+
+        // --- CƠ SỞ DỮ LIỆU ĐỀ BÀI (100% TOÀN VẸN KHÔNG CẮT XÉN) ---
+        const quizData = [
+            // EXERCISE 13
+            {
+                id: 1,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: My skin breaks out. “___________?”<br>- Ally: Wash your face regularly. And don't forget sunscreen!",
+                options: [
+                    { text: "A. I'm sorry to hear that.", isCorrect: false },
+                    { text: "B. No, they are not available.", isCorrect: false },
+                    { text: "C. Any tips", isCorrect: true },
+                    { text: "D. You should agree with us.", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Susan: Da tớ bị nổi mụn rồi. Có mẹo nào không?<br>- Ally: Hãy rửa mặt thường xuyên. Và đừng quên bôi kem chống nắng nhé!",
+                    options: "A. Tớ rất tiếc khi nghe điều đó; B. Không, chúng không có sẵn; C. Any tips: Có mẹo/lời khuyên nào không; D. Bạn nên đồng ý với chúng tôi.",
+                    reason: "Câu trả lời của Ally đưa ra một loạt lời khuyên: 'Wash your face regularly...' (Rửa mặt thường xuyên, bôi kem chống nắng). Do đó, câu hỏi của Susan phải mang tính chất xin lời khuyên hay mẹo hay, cụm từ ngắn gọn phù hợp giao tiếp là 'Any tips?'.",
+                    wrongReason: "A thể hiện sự chia buồn quá mức; B và D hoàn toàn lạc đề không ăn nhập với câu khuyên chăm sóc da."
+                }
+            },
+            {
+                id: 2,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: Ally, I love video games. Is that okay?<br>- Ally: Moderation, Susan! “___________.”",
+                options: [
+                    { text: "A. Let's watch a movie together some time next week.", isCorrect: false },
+                    { text: "B. I don't think you want to watch films.", isCorrect: false },
+                    { text: "C. Balance screen time with physical activity.", isCorrect: true },
+                    { text: "D. I prefer the one in the shopping mall.", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Susan: Ally ơi, tớ thích chơi trò chơi điện tử lắm. Như vậy có ổn không?<br>- Ally: Phải điều độ chứ Susan! Hãy cân bằng thời gian nhìn màn hình với các hoạt động thể chất.",
+                    options: "A. Hãy cùng xem phim vào tuần tới nhé; B. Tớ không nghĩ bạn muốn xem phim; C. Cân bằng thời gian màn hình với hoạt động thể chất; D. Tớ thích cái ở trung tâm thương mại hơn.",
+                    reason: "Ally nhắc nhở 'Moderation' (Sự điều độ/chừng mực). Lời khuyên tiếp theo phải cụ thể hóa sự điều độ này, đó là 'Balance screen time with physical activity' (Cân bằng giữa việc ngồi máy tính và tập thể thao).",
+                    wrongReason: "Các đáp án A, B, D rủ xem phim hoặc chọn trung tâm thương mại, lạc đề so với chủ đề chơi game điều độ."
+                }
+            },
+            {
+                id: 3,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: How can we improve posture?<br>- Ally: “___________!” Avoid slouching - it's better for your back.",
+                options: [
+                    { text: "A. It is my pleasure", isCorrect: false },
+                    { text: "B. You must be kidding", isCorrect: false },
+                    { text: "C. Sit up straight", isCorrect: true },
+                    { text: "D. Yes, I'd love to", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Susan: Làm thế nào để chúng ta cải thiện tư thế đứng ngồi nhỉ?<br>- Ally: Hãy ngồi thẳng lưng lên! Tránh khom lưng/gù lưng - điều đó tốt hơn cho lưng của bạn đấy.",
+                    options: "A. Đó là niềm vinh hạnh của tớ; B. Bạn chắc đang đùa rồi; C. Sit up straight: Hãy ngồi thẳng lên; D. Vâng, tớ rất thích.",
+                    reason: "Susan hỏi về cách cải thiện 'posture' (tư thế cơ thể). Ally khuyên 'Avoid slouching' (tránh gù lưng), vì thế hành động tích cực tương ứng cần làm chính là 'Sit up straight' (ngồi thẳng lưng lên).",
+                    wrongReason: "A dùng đáp lại lời cảm ơn; B thể hiện sự ngạc nhiên; D dùng chấp nhận lời mời, đều không trả lời được câu hỏi 'How'."
+                }
+            },
+            {
+                id: 4,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Joe: “Hey, Michael, how do you stay energized throughout the day?”<br>- Michael: “___________”",
+                options: [
+                    { text: "A. I stay up late playing video games.", isCorrect: false },
+                    { text: "B. I sleep through most of my classes.", isCorrect: false },
+                    { text: "C. I eat a healthy breakfast with fruits and whole grains.", isCorrect: true },
+                    { text: "D. I skip breakfast because I’m not hungry.", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Joe: Này Michael, làm thế nào mà bạn duy trì được năng lượng suốt cả ngày vậy?<br>- Michael: Tớ ăn một bữa sáng lành mạnh với trái cây và ngũ cốc nguyên hạt.",
+                    options: "A. Tớ thức khuya chơi game; B. Tớ ngủ gục trong hầu hết các tiết học; C. Tớ ăn bữa sáng lành mạnh với trái cây và ngũ cốc; D. Tớ bỏ bữa sáng vì không đói.",
+                    reason: "Để 'stay energized' (tràn đầy năng lượng), ta cần một thói quen khoa học lành mạnh lành mạnh. Việc ăn bữa sáng giàu dinh dưỡng (healthy breakfast) cung cấp năng lượng lâu dài lý tưởng cho cơ thể.",
+                    wrongReason: "Thức khuya (A), ngủ gục (B) hay bỏ bữa sáng (D) đều là thói quen xấu khiến cơ thể thêm mệt mỏi, uể oải."
+                }
+            },
+            {
+                id: 5,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Nigel: I feel tired after school. Should I take a nap before studying?<br>- John: “___________”",
+                options: [
+                    { text: "A. Sure, napping for 20-30 minutes can refresh your mind.", isCorrect: true },
+                    { text: "B. Napping for too long can make you feel even sleepier.", isCorrect: false },
+                    { text: "C. You should eat a lot of sugary snacks to get energy.", isCorrect: false },
+                    { text: "D. Naps are a waste of time. You should just study.", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Nigel: Tớ thấy mệt sau giờ học. Tớ có nên chợp mắt một lát trước khi học không?<br>- John: Chắc chắn rồi, ngủ trưa khoảng 20-30 phút có thể làm tỉnh táo tinh thần của bạn đấy.",
+                    options: "A. Chắc chắn rồi, ngủ 20-30 phút giúp tỉnh táo tinh thần; B. Ngủ quá lâu khiến bạn buồn ngủ hơn; C. Bạn nên ăn nhiều đồ ngọt để lấy năng lượng; D. Ngủ trưa phí thời gian, nên học luôn đi.",
+                    reason: "Nigel hỏi ý kiến có nên ngủ một lát không ('Should I take a nap?'). Câu trả lời 'Sure' đồng ý, kết hợp đưa ra mốc thời gian khoa học (20-30 phút) giúp 'refresh your mind' là lời khuyên tích cực, phù hợp nhất.",
+                    wrongReason: "B đưa ra mặt hại của ngủ quá lâu nhưng không chốt câu trả lời trực tiếp cho Nigel; C khuyên ăn đồ ngọt có hại; D mang tính gắt gỏng cực đoan quá mức."
+                }
+            },
+            {
+                id: 6,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Jim: “What do you usually eat for breakfast, Susan?”<br>- Susan: “___________”",
+                options: [
+                    { text: "A. I usually skip breakfast because I’m not hungry in the morning.", isCorrect: false },
+                    { text: "B. I don’t often eat chips and candy because they’re unhealthy foods.", isCorrect: false },
+                    { text: "C. I try to have a balanced breakfast with whole grains, fruits, and protein.", isCorrect: true },
+                    { text: "D. I don’t eat breakfast at home, but I grab something on the way to school.", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Jim: Bạn thường ăn gì vào bữa sáng vậy Susan?<br>- Susan: Tớ cố gắng có một bữa sáng cân bằng với ngũ cốc nguyên hạt, trái cây và chất đạm.",
+                    options: "A. Tớ thường bỏ bữa sáng vì không đói; B. Tớ không thường ăn khoai tây chiên và kẹo; C. Tớ cố gắng ăn bữa sáng cân bằng với ngũ cốc, trái cây, protein; D. Tớ không ăn ở nhà, mua đại trên đường.",
+                    reason: "Câu hỏi hỏi trực tiếp cấu trúc ăn món gì ('What do you usually eat...'). Đáp án C liệt kê rõ ràng các nhóm thực phẩm bổ dưỡng cụ thể: 'whole grains, fruits, and protein' phù hợp nhất với câu hỏi.",
+                    wrongReason: "A nói về việc bỏ bữa; B nói về món không ăn; D nói về địa điểm mua đồ ăn chứ không làm rõ chất lượng món ăn."
+                }
+            },
+            {
+                id: 7,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: Hey, How can we stay healthy?<br>- Ally: “___________” It's essential!",
+                options: [
+                    { text: "A. I like you to say that.", isCorrect: false },
+                    { text: "B. Yes, of course. It's expensive.", isCorrect: false },
+                    { text: "C. Certainly. Do you like it, too?", isCorrect: false },
+                    { text: "D. Well, we should exercise for at least 60 minutes every day.", isCorrect: true }
+                ],
+                explanation: {
+                    translation: "- Susan: Này, làm sao để chúng ta giữ gìn sức khỏe nhỉ?<br>- Ally: Ồ, chúng ta nên tập thể dục ít nhất 60 phút mỗi ngày. Điều đó là thiết yếu!",
+                    options: "A. Tớ thích bạn nói thế; B. Ừ dĩ nhiên, nó đắt lắm; C. Chắc chắn rồi, bạn cũng thích nó chứ; D. Chúng ta nên tập thể dục ít nhất 60 phút mỗi ngày.",
+                    reason: "Susan dùng từ hỏi cách thức 'How' (bằng cách nào). Do đó, Ally cần chỉ ra một phương pháp hành động thực tế cụ thể. Việc tập thể thao 'exercise for at least 60 minutes' đáp ứng chuẩn xác câu hỏi.",
+                    wrongReason: "A, B, C chỉ là những câu cảm thán suông hoặc nói về giá cả, không đưa ra được giải pháp sống khỏe nào."
+                }
+            },
+            {
+                id: 8,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: “___________?”<br>- Ally: A balanced diet is crucial. Fruits, veggies, whole grains, and lean proteins are great choices. Avoid junk food, like chips and soda.",
+                options: [
+                    { text: "A. What should we eat to be healthy", isCorrect: true },
+                    { text: "B. How do you live", isCorrect: false },
+                    { text: "C. What do you earn for a living", isCorrect: false },
+                    { text: "D. What are you working", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Susan: Chúng ta nên ăn gì để khỏe mạnh?<br>- Ally: Một chế độ ăn cân bằng là quyết định. Trái cây, rau củ, ngũ cốc và đạm nạc là lựa chọn tốt. Tránh đồ ăn vặt như khoai tây chiên và nước ngọt.",
+                    options: "A. Chúng ta nên ăn gì để khỏe mạnh; B. Bạn sống thế nào; C. Bạn kiếm sống bằng nghề gì; D. Bạn đang làm việc gì thế.",
+                    reason: "Ally trả lời tập trung hoàn toàn vào đồ ăn, thức uống thức phẩm: 'diet, fruits, veggies, lean proteins, junk food, soda'. Vì vậy câu hỏi của Susan bắt buộc phải hỏi về chế độ ăn uống lành mạnh -> chọn A.",
+                    wrongReason: "B hỏi chung chung; C và D hỏi về công việc nghề nghiệp kiếm tiền, hoàn toàn sai chủ đề."
+                }
+            },
+            {
+                id: 9,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: I'm tired. Should I take a nap?<br>- Ally: Yes, “___________.” A short nap can recharge you.",
+                options: [
+                    { text: "A. Stay calm. Everything will be alright!", isCorrect: false },
+                    { text: "B. Congratulations!", isCorrect: false },
+                    { text: "C. Proper rest is essential.", isCorrect: true },
+                    { text: "D. I understand how you feel.", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Susan: Tớ mệt quá. Tớ có nên đi ngủ một lát không?<br>- Ally: Có chứ, nghỉ ngơi hợp lý là điều thiết yếu. Một giấc ngủ ngắn có thể nạp lại năng lượng cho bạn.",
+                    options: "A. Hãy bình tĩnh, mọi chuyện sẽ ổn thôi; B. Xin chúc mừng nhé; C. Nghỉ ngơi hợp lý là điều thiết yếu; D. Tớ hiểu cảm giác của bạn.",
+                    reason: "Ally đồng tình 'Yes' với việc ngủ trưa (take a nap). Câu tiếp theo cần củng cố lý do tại sao nên ngủ: 'Proper rest is essential' (Nghỉ ngơi đúng cách là rất quan trọng) kết hợp bổ trợ ý 'A short nap can recharge you'.",
+                    wrongReason: "A dùng khuyên nhủ khi có biến cố; B dùng chúc mừng thành tựu; D chỉ thể hiện sự đồng cảm, không nhấn mạnh tầm quan trọng của việc nghỉ ngơi giấc ngủ."
+                }
+            },
+            {
+                id: 10,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: I'm always tired. “___________?”<br>- Ally: Get enough sleep and eat well. It'll boost your energy.",
+                options: [
+                    { text: "A. Why dare you say so?", isCorrect: false },
+                    { text: "B. Oh, what a pity!", isCorrect: false },
+                    { text: "C. I’m afraid so!", isCorrect: false },
+                    { text: "D. What can I do?", isCorrect: true }
+                ],
+                explanation: {
+                    translation: "- Susan: Tớ lúc nào cũng thấy mệt mỏi. Tớ có thể làm gì bây giờ?<br>- Ally: Hãy ngủ đủ giấc và ăn uống tốt. Nó sẽ thúc đẩy năng lượng của bạn lên.",
+                    options: "A. Sao bạn dám nói thế; B. Ôi thật đáng tiếc; C. Tớ e là vậy; D. Tớ có thể làm gì?",
+                    reason: "Ally phản hồi bằng các câu mệnh lệnh khuyên bảo phương pháp: 'Get enough sleep and eat well'. Đây là lời khuyên hành động, chứng tỏ Susan trước đó đã hỏi xin giải pháp cứu vãn tình thế mệt mỏi -> 'What can I do?' (Tớ có thể làm gì?).",
+                    wrongReason: "A mang tính chất thách thức bực tức; B và C là lời than vãn, không tạo mục đích nhận lời khuyên phương pháp hành động."
+                }
+            },
+            {
+                id: 11,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: Any tips for staying positive?<br>- Ally: “___________.”",
+                options: [
+                    { text: "A. Surround yourself with positive people and focus on gratitude.", isCorrect: true },
+                    { text: "B. Don't apologize. I've just arrived here.", isCorrect: false },
+                    { text: "C. My pleasure. You must arrive soon.", isCorrect: false },
+                    { text: "D. It's doesn't matter. Thank you.", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Susan: Có mẹo nào để luôn sống tích cực không bạn?<br>- Ally: Hãy bao quanh bản thân bằng những người tích cực và tập trung vào sự biết ơn.",
+                    options: "A. Ở cạnh người tích cực và tập trung biết ơn; B. Đừng xin lỗi, tớ vừa tới; C. Niềm vinh hạnh của tớ; D. Không có gì đâu, cảm ơn.",
+                    reason: "Susan hỏi xin mẹo sống tích cực ('tips for staying positive'). Ally đưa ra giải pháp chuẩn tâm lý học: 'Surround yourself with positive people...' hoàn toàn khớp chủ đề từ vựng.",
+                    wrongReason: "Các đáp án B, C, D đều chứa các câu giao tiếp lịch sự xa lạ, không liên quan đến việc hướng dẫn lối sống lạc quan."
+                }
+            },
+            {
+                id: 12,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Aria: “I’m feeling tired lately. Maybe I should sleep more.”<br>- Penelope: “___________”",
+                options: [
+                    { text: "A. Don’t worry, you’ll be fine.", isCorrect: false },
+                    { text: "B. Getting less sleep will boost your energy.", isCorrect: false },
+                    { text: "C. You should stay up late and study more.", isCorrect: false },
+                    { text: "D. That’s a great idea! Aim for 8-10 hours each night.", isCorrect: true }
+                ],
+                explanation: {
+                    translation: "- Aria: Dạo này tớ thấy mệt quá. Có lẽ tớ nên ngủ nhiều hơn.<br>- Penelope: Ý kiến tuyệt đấy! Hãy đặt mục tiêu ngủ từ 8-10 tiếng mỗi đêm nhé.",
+                    options: "A. Đừng lo, bạn sẽ ổn thôi; B. Ngủ ít đi sẽ tăng năng lượng; C. Bạn nên thức khuya học bài nhiều hơn; D. Ý kiến tuyệt đấy! Hãy ngủ 8-10 tiếng.",
+                    reason: "Aria tự đưa ra giải pháp 'Maybe I should sleep more' (Có lẽ tês nên ngủ nhiều hơn). Penelope tán thành nhiệt liệt 'That’s a great idea!' và cụ thể hóa bằng con số thời gian khoa học cho lứa tuổi học sinh (8-10 hours).",
+                    wrongReason: "B và C khuyên ngược khoa học (ngủ ít đi, thức khuya); A chung chung chưa tối ưu bằng lời khuyên cụ thể D."
+                }
+            },
+            {
+                id: 13,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Avery: “Do you want to join me for a run after school?”<br>- Ella: “___________”",
+                options: [
+                    { text: "A. I’d love to! Exercise is important for good health.", isCorrect: true },
+                    { text: "B. Great! I need someone to talk to about my day.", isCorrect: false },
+                    { text: "C. Don’t worry, everyone feels tired sometimes.", isCorrect: false },
+                    { text: "D. Maybe I shouldn’t watch more TV before bed.", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Avery: Bạn có muốn tham gia chạy bộ với tớ sau giờ học không?<br>- Ella: Tớ rất muốn! Tập thể dục rất quan trọng cho một sức khỏe tốt.",
+                    options: "A. Tớ rất muốn! Tập thể dục rất quan trọng; B. Tuyệt! Tớ cần ai đó nói chuyện về ngày hôm nay; C. Đừng lo, ai cũng có lúc mệt; D. Có lẽ tớ không nên xem TV nhiều trước ngủ.",
+                    reason: "Avery đưa ra lời mời đi chạy bộ ('join me for a run'). Lời đáp 'I'd love to!' (Tớ rất sẵn lòng/rất thích) kèm lý do củng cố sở thích rèn luyện thể chất 'Exercise is important' tạo nên đoạn hội thoại chuẩn mực.",
+                    wrongReason: "B hướng mục đích sang chuyện tâm sự; C và D lạc đề hoàn toàn sang trạng thái mệt mỏi và xem tivi."
+                }
+            },
+            {
+                id: 14,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: How can we manage stress?<br>- Ally: Try deep breathing or meditation. “___________.”",
+                options: [
+                    { text: "A. I’ll certainly come", isCorrect: false },
+                    { text: "B. Congratulations", isCorrect: false },
+                    { text: "C. It helps reduce stress", isCorrect: true },
+                    { text: "D. Good luck", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Susan: Làm sao để kiểm soát căng thẳng hiệu quả?<br>- Ally: Hãy thử thở sâu hoặc thiền định. Nó giúp giảm bớt sự căng thẳng đấy.",
+                    options: "A. Tớ chắc chắn sẽ đến; B. Xin chúc mừng; C. Nó giúp giảm bớt căng thẳng; D. Chúc may mắn.",
+                    reason: "Ally gợi ý phương pháp 'deep breathing or meditation' (thở sâu và thiền). Câu tiếp theo bổ trợ tính năng lợi ích trực tiếp của hành động này đối với câu hỏi đầu: 'It helps reduce stress' (Nó giúp giảm stress).",
+                    wrongReason: "A, B, D là câu chào mời, chúc tụng xã giao, không có tính năng giải thích công dụng của phương pháp thiền."
+                }
+            },
+            {
+                id: 15,
+                section: "Exercise 13: Mark the letter A, B, C or D to indicate the option that best completes each of the following exchanges.",
+                question: "- Susan: I hate water. What should I drink?<br>- Ally: “___________,” It keeps you hydrated. Limit sugary drinks.",
+                options: [
+                    { text: "A. Water is the best choice", isCorrect: true },
+                    { text: "B. I have a meeting in 15 minutes.", isCorrect: false },
+                    { text: "C. I don't want to be free.", isCorrect: false },
+                    { text: "D. A minute is a short time.", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "- Susan: Tớ ghét uống nước lọc lắm. Tớ nên uống gì bây giờ?<br>- Ally: Nước lọc vẫn là sự lựa chọn tốt nhất, nó giữ cho cơ thể bạn đủ nước. Hãy hạn chế đồ uống có đường.",
+                    options: "A. Nước lọc là sự lựa chọn tốt nhất; B. Tớ có cuộc họp trong 15 phút nữa; C. Tớ không muốn được tự do; D. Một phút là khoảng thời gian ngắn.",
+                    reason: "Mặc dù Susan bảo ghét nước lọc, nhưng dựa vào vế sau của Ally: 'It keeps you hydrated. Limit sugary drinks' (Nó giữ nước cho cơ thể, hãy hạn chế đồ ngọt) -> Đây là đặc tính y khoa độc quyền tối cao của nước lọc tinh khiết -> 'Water is the best choice'.",
+                    wrongReason: "B, C, D nói về họp hành thời gian, không liên quan đến chủ đề thức uống dinh dưỡng sức khỏe."
+                }
+            },
+            // EXERCISE 14
+            {
+                id: 16,
+                section: "Exercise 14: Mark the letter A, B, C or D to arrange the following sentences into a meaningful conversation.",
+                question: "Sắp xếp đoạn hội thoại sau:<br>a. Ally: Hey Brian, do you ever struggle to finish your homework on time?<br>b. Brian: Totally, Ally! It's hard to balance school, friends, and everything else.<br>c. Ally: I know, right? Maybe we should try making a schedule or something.",
+                options: [
+                    { text: "A. a-b-c", isCorrect: true },
+                    { text: "B. b-a-c", isCorrect: false },
+                    { text: "C. c-a-b", isCorrect: false },
+                    { text: "D. a-c-b", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "Đoạn văn hoàn chỉnh:<br>Ally: Này Brian, cậu có bao giờ chật vật để hoàn thành bài tập về nhà đúng hạn không?<br>Brian: Hoàn toàn có, Ally ạ! Thật khó để cân bằng giữa việc học, bạn bè và mọi thứ khác.<br>Ally: Tớ biết mà đúng không? Có lẽ tụi mình nên thử lập một thời khóa biểu xem sao.",
+                    options: "Phân tích trật tự lập luận hội thoại giữa hai người.",
+                    reason: "Câu (a) bắt đầu bằng câu hỏi khơi mào câu chuyện 'Hey Brian, do you ever struggle...'. Tiếp theo câu (b), Brian trả lời đồng tình 'Totally, Ally!' và đưa ra khó khăn của mình. Cuối cùng câu (c), Ally đồng ý 'I know, right?' và đề xuất giải pháp 'try making a schedule'. Trật tự chuẩn là a-b-c.",
+                    wrongReason: "Các trật tự khác đưa câu trả lời lên trước câu hỏi hoặc đặt giải pháp đề xuất lên trước khi nghe đối phương bộc bạch khó khăn."
+                }
+            },
+            {
+                id: 17,
+                section: "Exercise 14: Mark the letter A, B, C or D to arrange the following sentences into a meaningful conversation.",
+                question: "Sắp xếp đoạn hội thoại sau:<br>a. Ally: Brian, I'm trying to eat healthier, but it's tough with all the snacks around.<br>b. Brian: I know! I've been trying to drink more water instead of soda.<br>c. Ally: That's a good idea! Maybe we can find some healthy recipes to try.",
+                options: [
+                    { text: "A. a-c-b", isCorrect: false },
+                    { text: "B. b-a-c", isCorrect: false },
+                    { text: "C. c-a-b", isCorrect: false },
+                    { text: "D. a-b-c", isCorrect: true }
+                ],
+                explanation: {
+                    translation: "Đoạn văn hoàn chỉnh:<br>Ally: Brian ơi, tớ đang cố gắng ăn uống lành mạnh hơn, nhưng thật khó khăn khi xung quanh toàn là đồ ăn vặt.<br>Brian: Tớ biết mà! Tớ cũng đang cố gắng uống nhiều nước hơn thay vì uống nước ngọt đây.<br>Ally: Ý kiến đó hay đấy! Có lẽ tụi mình có thể tìm vài công thức nấu ăn lành mạnh để dùng thử.",
+                    options: "Phân tích mối quan hệ tương tác thoại qua lại giữa Ally và Brian.",
+                    reason: "Câu (a) là câu Ally mở đầu tâm sự về quyết tâm ăn lành mạnh và khó khăn gặp phải. Câu (b) Brian đồng cảm 'I know!' và chia sẻ thêm kinh nghiệm cá nhân của mình về việc uống nước lọc. Câu (c) Ally khen ngợi hành động của Brian 'That's a good idea!' rồi rủ cùng làm hành động tiếp theo. Trật tự logic đúng là a-b-c.",
+                    wrongReason: "Các phương án khác làm đảo lộn mạch phản hồi, khiến câu khen ngợi ý tưởng xuất hiện trước khi ý tưởng được Brian phát biểu."
+                }
+            },
+            {
+                id: 18,
+                section: "Exercise 14: Mark the letter A, B, C or D to arrange the following sentences into a meaningful conversation.",
+                question: "Sắp xếp đoạn hội thoại sau:<br>a. Ally: Hey Brian, I'm trying to improve my eating habits. It's hard to avoid all the sugary stuff, though.<br>b. Brian: I totally get it, Ally. I've been focusing on drinking more water and less soda, which helps.<br>c. Ally: That's a smart move! I've also heard that getting enough sleep is super important for staying healthy.<br>d. Brian: Yeah, sleep makes a huge difference. And maybe we should try to be more active, like going for walks after school.<br>e. Ally: Good idea! Small changes can really add up, right?",
+                options: [
+                    { text: "A. a-b-c-d-e", isCorrect: true },
+                    { text: "B. b-a-c-d-e", isCorrect: false },
+                    { text: "C. a-c-b-d-e", isCorrect: false },
+                    { text: "D. d-a-b-c-e", isCorrect: false }
+                ],
+                explanation: {
+                    translation: "Đoạn văn hoàn chỉnh:<br>Ally: (a) Này Brian, tớ đang cố cải thiện thói quen ăn uống. Nhưng thật khó để tránh đồ ngọt.<br>Brian: (b) Tớ hoàn toàn hiểu mà Ally. Tớ đang tập trung uống nhiều nước và bớt uống nước ngọt, hiệu quả lắm.<br>Ally: (c) Thật là một bước đi khôn ngoan! Tớ cũng nghe nói ngủ đủ giấc cực kỳ quan trọng để giữ sức khỏe.<br>Brian: (d) Ừ, giấc ngủ tạo khác biệt lớn. Và có lẽ tụi mình nên năng động hơn, như đi bộ sau giờ học.<br>Ally: (e) Ý hay đó! Những thay đổi nhỏ tích tiểu thành đại, đúng không?",
+                    options: "Xác định từ khóa liên kết nối đuôi câu thoại (Keyword-linking technique).",
+                    reason: "Câu (a) đặt vấn đề thói quen ăn uống đồ ngọt. Câu (b) trả lời đồng cảm 'I totally get it' và nhắc chuyện bớt nước ngọt. Câu (c) khen ngợi hành động của b 'That's a smart move!' rồi chuyển sang chủ đề ngủ. Câu (d) Brian đồng tình 'Yeah, sleep makes a huge difference' rồi gợi ý đi bộ. Câu (e) Ally chốt hạ khen ngợi giải pháp đi bộ 'Good idea!'. Trật tự tuyến tính thẳng thớm cực kỳ logic là a-b-c-d-e.",
+                    wrongReason: "Tất cả các trật tự xáo trộn khác đều làm đứt gãy nghiêm trọng các cặp câu thoại phản hồi (khen trước khi nói, trả lời trước khi hỏi)."
+                }
+            }
+        ];
+
+        // --- KHỞI TẠO VÀ HIỂN THỊ GIAO DIỆN BÀI THI ---
+        const container = document.getElementById('quiz-container');
+        let currentSectionName = "";
+
+        // Thuật toán xáo trộn mảng đáp án để tạo tính ngẫu nhiên mỗi lần load trang
+        function shuffleOptions(options) {
+            let shuffled = [...options];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        quizData.forEach((q, index) => {
+            if (q.section !== currentSectionName) {
+                currentSectionName = q.section;
+                const secTitle = document.createElement('div');
+                secTitle.className = 'section-title';
+                secTitle.innerText = currentSectionName;
+                container.appendChild(secTitle);
+            }
+
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            card.id = `card-${q.id}`;
+
+            const shuffledOpts = shuffleOptions(q.options);
+            let optionsHtml = '';
+            shuffledOpts.forEach(opt => {
+                optionsHtml += `<button class="option-btn" data-correct="${opt.isCorrect}" onclick="selectOption(this, ${q.id})">${opt.text}</button>`;
+            });
+
+            card.innerHTML = `
+                <div class="question-text"><strong>Câu ${index + 1}:</strong><br>${q.question}</div>
+                <div class="options-container">${optionsHtml}</div>
+                <div class="explanation-box" id="exp-${q.id}">
+                    <div class="exp-section"><div class="exp-title">🌟 Dịch nghĩa tình huống hội thoại:</div><div class="exp-text">${q.explanation.translation}</div></div>
+                    <div class="exp-section"><div class="exp-title">💎 Phân tích đáp án lựa chọn:</div><div class="exp-text">${q.explanation.options}</div></div>
+                    <div class="exp-section"><div class="exp-title">✅ Tại sao chọn đáp án này?</div><div class="exp-text exp-highlight">${q.explanation.reason}</div></div>
+                    <div class="exp-section"><div class="exp-title">❌ Tại sao các đáp án khác không phù hợp?</div><div class="exp-text">${q.explanation.wrongReason}</div></div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // --- LOGIC KHI BẤM CHỌN ĐÁP ÁN ---
+        function selectOption(btn, qId) {
+            const card = document.getElementById(`card-${qId}`);
+            if (card.getAttribute('data-answered') === 'true') return;
+
+            const buttons = card.querySelectorAll('.option-btn');
+            const isCorrect = btn.getAttribute('data-correct') === 'true';
+
+            buttons.forEach(b => {
+                b.classList.add('disabled');
+                if (b.getAttribute('data-correct') === 'true') {
+                    b.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                playSound('correct');
+                createConfetti();
+            } else {
+                btn.classList.add('wrong');
+                card.classList.add('shake');
+                playSound('wrong');
+                setTimeout(() => card.classList.remove('shake'), 400);
+            }
+
+            document.getElementById(`exp-${qId}`).classList.add('active');
+            card.setAttribute('data-answered', 'true');
+            card.setAttribute('data-score', isCorrect ? '1' : '0');
+        }
+
+        // --- HỆ THỐNG CHẤM ĐIỂM VÀ LỜI PHÊ ĐỘNG VIÊN ---
+        function gradeEntireQuiz() {
+            let totalQuestions = quizData.length;
+            let correctCount = 0;
+            let unansweredCount = 0;
+
+            quizData.forEach(q => {
+                const card = document.getElementById(`card-${q.id}`);
+                const score = card.getAttribute('data-score');
+                if (score === '1') correctCount++;
+                if (!card.getAttribute('data-answered')) unansweredCount++;
+            });
+
+            const percentage = (correctCount / totalQuestions) * 100;
+            document.getElementById('score-text').innerText = `${correctCount}/${totalQuestions}`;
+
+            let comment = "";
+            if (percentage < 50) {
+                comment = "Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! ❤️";
+            } else if (percentage <= 80) {
+                comment = "Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau! ✨";
+            } else {
+                comment = "Làm tốt lắm, con cố gắng rinh điểm 10 ở lần sau nha! 🎉🏆";
+            }
+
+            if (unansweredCount > 0) {
+                comment += `\n(Con ơi, còn ${unansweredCount} câu con bỏ sót chưa bấm chọn đó nha!)`;
+            }
+
+            document.getElementById('comment-text').innerText = comment;
+            document.getElementById('result-modal').style.display = 'flex';
+
+            if (percentage >= 60) {
+                createConfetti();
+                setTimeout(createConfetti, 300);
+            }
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        function CollegeRandom(min, max) { return Math.random() * (max - min) + min; }
+
+        // --- HIỆU ỨNG PHÁO GIẤY CONFETTI ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confettis = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                confettis.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: CollegeRandom(6, 12),
+                    d: Math.random() * canvas.height,
+                    color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+                    tilt: CollegeRandom(-10, 10),
+                    tiltAngleIncremental: CollegeRandom(-0.04, 0.04),
+                    tiltAngle: 0
+                });
+            }
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettis.forEach((c, index) => {
+                c.tiltAngle += c.tiltAngleIncremental;
+                c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+                c.x += Math.sin(c.tiltAngle);
+                c.tilt = Math.sin(c.tiltAngle - index / 3) * 15;
+
+                if (c.y > canvas.height) {
+                    confettis.splice(index, 1);
+                    return;
+                }
+
+                ctx.beginPath();
+                ctx.lineWidth = c.r / 2;
+                ctx.strokeStyle = c.color;
+                ctx.moveTo(c.x + c.tilt + c.r / 2, c.y);
+                ctx.lineTo(c.x + c.tilt, c.y + c.tilt + c.r / 2);
+                ctx.stroke();
+            });
+            requestAnimationFrame(drawConfetti);
+        }
+        drawConfetti();
+    </script>
+</body>
+</html>
